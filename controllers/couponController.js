@@ -4,12 +4,9 @@ const client = require("../config/mail");
 const sendCoupons = async (req, res) => {
   try {
     const { email } = req.body;
-    const coupons = await coupon
-      .find({
-        validity: { $gt: new Date() },
-      })
-      .sort({ validity: 1 });
-
+    console.log("Coupon collection ==>", coupon.collection.name);
+    const coupons = await coupon.find();
+    console.log(coupons);
     const html = `
       <h2>Available Coupons 🎉</h2>
       <ul>
@@ -26,7 +23,7 @@ const sendCoupons = async (req, res) => {
 
     const sender = {
       email: "hello@demomailtrap.co",
-      name: "Mailtrap Test",
+      name: "Radix Coupons",
     };
 
     const recipients = [

@@ -1,6 +1,6 @@
 const { MailtrapClient } = require("mailtrap");
 
-const TOKEN = "bd9063639676b48e039dc86fa6ec5812";
+const TOKEN = "21e36188d93393634682ab04f62532db";
 console.log(TOKEN);
 const client = new MailtrapClient({
   token: TOKEN,
